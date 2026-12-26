@@ -1,0 +1,28 @@
+"""One-line recipe for the perfect grilled cheese sandwich.
+
+Writes a single sentence (200 characters or fewer) to entry.txt in the
+output directory named by MAKEFUN_OUTPUT_DIR, defaulting to /output.
+The trick: finish by pressing the sandwich into cheddar fried lacy in
+the pan, so the crust wears a crisp cheese skirt.
+"""
+
+import os
+
+ENTRY = (
+    "Mayo thick sourdough edge to edge, fill with grated sharp cheddar "
+    "and mozzarella, cook low under a lid 4 minutes a side, then press "
+    "it 30 seconds into a pinch of cheddar fried lacy in the pan."
+)
+
+
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
+    assert "\n" not in ENTRY
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+
+
+if __name__ == "__main__":
+    main()
